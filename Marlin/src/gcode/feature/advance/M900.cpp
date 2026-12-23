@@ -69,7 +69,6 @@ void GcodeSuite::M900() {
     const bool ftm_active = ftMotion.cfg.active;
     const float oldK = ftm_active ? ftMotion.cfg.linearAdvK : planner.get_advance_k(tool_index);
   #else
-    constexpr bool ftm_active = false;
     const float oldK = planner.get_advance_k(tool_index);
   #endif
   float newK = oldK;
@@ -132,9 +131,15 @@ void GcodeSuite::M900() {
     }
   #endif
 
-  if (newK != oldK || TERN0(SMOOTH_LIN_ADVANCE, newU != oldU)) {
+  #if ENABLED(FT_MOTION)
+    const bool ftm_la_state_changed = ftm_active && (newK != oldK || ftMotion.cfg.linearAdvEna != (newK > 0.0f));
+  #else
+    constexpr bool ftm_la_state_changed = false;
+  #endif
+
+  if (newK != oldK || ftm_la_state_changed || TERN0(SMOOTH_LIN_ADVANCE, newU != oldU)) {
     planner.synchronize();
-    if (newK != oldK) {
+    if (newK != oldK || ftm_la_state_changed) {
       #if ENABLED(FT_MOTION)
         if (ftm_active) {
           // Keep the slicer's standard M900 K command working with Fixed-Time Motion.
