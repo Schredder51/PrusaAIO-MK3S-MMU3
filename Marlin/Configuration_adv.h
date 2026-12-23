@@ -4585,7 +4585,7 @@
 #elif HAS_PRUSA_MMU2 || HAS_PRUSA_MMU3
   // Common settings for MMU2/MMU2S/MMU3
   // Serial port used for communication with MMU2/MMU2S/MMU3.
-  #define MMU_SERIAL_PORT 2
+  #define MMU_SERIAL_PORT 3  // SKR 1.4 Turbo UART3 on P4.28 (TX) / P4.29 (RX), mapped by the board pins file.
   #define MMU_BAUD 115200
 
   //#define MMU_RST_PIN 23    // Define this pin to use Hardware Reset for MMU2/MMU2S/MMU3
