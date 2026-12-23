@@ -94,10 +94,10 @@
  * Wiring Guide: https://github.com/thisiskeithb/PrusaAIO/wiki/Supported-Motherboards-&-Wiring-Guide
  */
 //#define PRUSA_AIO_MOTHERBOARD_BTT_SKR_V3_0
-#define PRUSA_AIO_MOTHERBOARD_BTT_SKR_V3_0_EZ
+//#define PRUSA_AIO_MOTHERBOARD_BTT_SKR_V3_0_EZ
 //#define PRUSA_AIO_MOTHERBOARD_BTT_SKR_V2_0_REV_B
 //#define PRUSA_AIO_MOTHERBOARD_BTT_SKR_1_4
-//#define PRUSA_AIO_MOTHERBOARD_BTT_SKR_1_4_TURBO
+#define PRUSA_AIO_MOTHERBOARD_BTT_SKR_1_4_TURBO
 //#define PRUSA_AIO_MOTHERBOARD_BTT_SKR_1_3
 //#define PRUSA_AIO_MOTHERBOARD_BTT_BTT002
 //#define PRUSA_AIO_MOTHERBOARD_BTT_SKR_MINI_E3_V3_0
@@ -569,6 +569,7 @@
  *  X<1>         Set the given parameters only for the X axis.
  *  Y<1>         Set the given parameters only for the Y axis.
  */
+#define PRUSA_AIO_INPUT_SHAPING_DISABLED_BY_FTM // FTM/M493 MZV is used instead.
 //#define PRUSA_AIO_INPUT_SHAPING
 #if ENABLED(PRUSA_AIO_INPUT_SHAPING)
   #define PRUSA_AIO_SHAPING_FREQ_X            40    // (Hz) The default dominant resonant frequency on the X axis.
