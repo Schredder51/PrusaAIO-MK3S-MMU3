@@ -444,12 +444,12 @@
  *
  * LCD Covers: https://github.com/thisiskeithb/PrusaAIO/wiki/Recommended-LCD-Covers
  */
-#define PRUSA_AIO_DISPLAY_STOCK_REPRAP_DISCOUNT_SMART_CONTROLLER
+//#define PRUSA_AIO_DISPLAY_STOCK_REPRAP_DISCOUNT_SMART_CONTROLLER
 //#define PRUSA_AIO_DISPLAY_OLED_REPRAP_DISCOUNT_SMART_CONTROLLER
 //#define PRUSA_AIO_DISPLAY_BTT_DUAL_MODE_TFT
 //#define PRUSA_AIO_DISPLAY_BTT_MINI_12864_NEOPIXEL
 //#define PRUSA_AIO_DISPLAY_FYSETC_MINI_12864_NEOPIXEL
-//#define PRUSA_AIO_DISPLAY_MKS_MINI_12864_NEOPIXEL
+#define PRUSA_AIO_DISPLAY_MKS_MINI_12864_NEOPIXEL
 
 //
 // Reverse the encoder direction everywhere.
@@ -466,7 +466,7 @@
  *
  * :{ 'en':'English', 'an':'Aragonese', 'bg':'Bulgarian', 'ca':'Catalan', 'cz':'Czech', 'da':'Danish', 'de':'German', 'el':'Greek (Greece)', 'el_CY':'Greek (Cyprus)', 'es':'Spanish', 'eu':'Basque-Euskera', 'fi':'Finnish', 'fr':'French', 'gl':'Galician', 'hr':'Croatian', 'hu':'Hungarian', 'it':'Italian', 'jp_kana':'Japanese', 'ko_KR':'Korean (South Korea)', 'nl':'Dutch', 'pl':'Polish', 'pt':'Portuguese', 'pt_br':'Portuguese (Brazilian)', 'ro':'Romanian', 'ru':'Russian', 'sk':'Slovak', 'sv':'Swedish', 'tr':'Turkish', 'uk':'Ukrainian', 'vi':'Vietnamese', 'zh_CN':'Chinese (Simplified)', 'zh_TW':'Chinese (Traditional)' }
  */
-#define PRUSA_AIO_LCD_LANGUAGE en
+#define PRUSA_AIO_LCD_LANGUAGE de
 
 //===========================================================================
 //============================== Custom Menus ===============================
