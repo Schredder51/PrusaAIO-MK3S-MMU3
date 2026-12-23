@@ -27,6 +27,9 @@
 #include "../../gcode.h"
 #include "../../../module/planner.h"
 #include "../../../module/stepper.h"
+#if ENABLED(FT_MOTION)
+  #include "../../../module/ft_motion.h"
+#endif
 
 #if ENABLED(ADVANCE_K_EXTRA)
   float other_extruder_advance_K[EXTRUDERS];
@@ -62,7 +65,13 @@ void GcodeSuite::M900() {
     }
   #endif
 
-  const float oldK = planner.get_advance_k(tool_index);
+  #if ENABLED(FT_MOTION)
+    const bool ftm_active = ftMotion.cfg.active;
+    const float oldK = ftm_active ? ftMotion.cfg.linearAdvK : planner.get_advance_k(tool_index);
+  #else
+    constexpr bool ftm_active = false;
+    const float oldK = planner.get_advance_k(tool_index);
+  #endif
   float newK = oldK;
 
   #if ENABLED(SMOOTH_LIN_ADVANCE)
@@ -125,7 +134,17 @@ void GcodeSuite::M900() {
 
   if (newK != oldK || TERN0(SMOOTH_LIN_ADVANCE, newU != oldU)) {
     planner.synchronize();
-    if (newK != oldK) planner.set_advance_k(newK, tool_index);
+    if (newK != oldK) {
+      #if ENABLED(FT_MOTION)
+        if (ftm_active) {
+          // Keep the slicer's standard M900 K command working with Fixed-Time Motion.
+          ftMotion.cfg.linearAdvK = newK;
+          ftMotion.cfg.linearAdvEna = (newK > 0.0f);
+        }
+        else
+      #endif
+          planner.set_advance_k(newK, tool_index);
+    }
     #if ENABLED(SMOOTH_LIN_ADVANCE)
       if (newU != oldU) stepper.set_advance_tau(newU, tool_index);
     #endif
@@ -149,7 +168,12 @@ void GcodeSuite::M900() {
 
       SERIAL_ECHO_START();
       #if DISABLED(DISTINCT_E_FACTORS)
-        SERIAL_ECHOPGM("Advance K=", planner.get_advance_k());
+        SERIAL_ECHOPGM("Advance K=");
+        #if ENABLED(FT_MOTION)
+          if (ftMotion.cfg.active) SERIAL_ECHO(ftMotion.cfg.linearAdvK);
+          else
+        #endif
+          SERIAL_ECHO(planner.get_advance_k());
         #if ENABLED(SMOOTH_LIN_ADVANCE)
           SERIAL_ECHOPGM(" TAU=", stepper.get_advance_tau());
         #endif
