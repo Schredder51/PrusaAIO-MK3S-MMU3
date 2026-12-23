@@ -1147,23 +1147,25 @@
  * Enable/disable and set parameters with G-code M493.
  * See ft_types.h for named values used by FTM options.
  */
-//#define FT_MOTION
+#define FT_MOTION
 #if ENABLED(FT_MOTION)
-  //#define FTM_IS_DEFAULT_MOTION                 // Use FT Motion as the factory default?
-  #define FTM_DEFAULT_DYNFREQ_MODE dynFreqMode_DISABLED // Default mode of dynamic frequency calculation. (DISABLED, Z_BASED, MASS_BASED)
+  #define FTM_IS_DEFAULT_MOTION                 // Use Fixed-Time Motion as the factory default.
+  #define FTM_DEFAULT_DYNFREQ_MODE dynFreqMode_DISABLED
 
-  #define FTM_LINEAR_ADV_DEFAULT_ENA   false      // Default linear advance enable (true) or disable (false)
-  #define FTM_LINEAR_ADV_DEFAULT_K      0.0f      // Default linear advance gain. (Acceleration-based scaling factor.)
+  // Keep Linear Advance controlled by slicer G-code (M900); FTM Linear Advance remains disabled by default.
+  #define FTM_LINEAR_ADV_DEFAULT_ENA   false
+  #define FTM_LINEAR_ADV_DEFAULT_K      0.0f
 
-  #define FTM_DEFAULT_SHAPER_X      ftMotionShaper_NONE // Default shaper mode on X axis (NONE, ZV, ZVD, ZVDD, ZVDDD, EI, 2HEI, 3HEI, MZV)
-  #define FTM_SHAPING_DEFAULT_FREQ_X   37.0f      // (Hz) Default peak frequency used by input shapers
-  #define FTM_SHAPING_ZETA_X            0.1f      // Zeta used by input shapers for X axis
-  #define FTM_SHAPING_V_TOL_X           0.05f     // Vibration tolerance used by EI input shapers for X axis
+  // MK4S-inspired Input Shaper defaults: MZV on both axes.
+  #define FTM_DEFAULT_SHAPER_X      ftMotionShaper_MZV
+  #define FTM_SHAPING_DEFAULT_FREQ_X   60.0f
+  #define FTM_SHAPING_ZETA_X            0.10f
+  #define FTM_SHAPING_V_TOL_X           0.05f
 
-  #define FTM_DEFAULT_SHAPER_Y      ftMotionShaper_NONE // Default shaper mode on Y axis
-  #define FTM_SHAPING_DEFAULT_FREQ_Y   37.0f      // (Hz) Default peak frequency used by input shapers
-  #define FTM_SHAPING_ZETA_Y            0.1f      // Zeta used by input shapers for Y axis
-  #define FTM_SHAPING_V_TOL_Y           0.05f     // Vibration tolerance used by EI input shapers for Y axis
+  #define FTM_DEFAULT_SHAPER_Y      ftMotionShaper_MZV
+  #define FTM_SHAPING_DEFAULT_FREQ_Y   48.0f
+  #define FTM_SHAPING_ZETA_Y            0.10f
+  #define FTM_SHAPING_V_TOL_Y           0.05f
 
   //#define FT_MOTION_MENU                        // Provide a MarlinUI menu to set M493 parameters
 
@@ -4588,7 +4590,7 @@
 
   //#define MMU_RST_PIN 23    // Define this pin to use Hardware Reset for MMU2/MMU2S/MMU3
 
-  //#define MMU_MENUS         // Add an LCD menu for MMU2/MMU2S/MMU3
+  #define MMU_MENUS         // Add an LCD menu for MMU3
 
   //#define MMU_DEBUG         // Write debug info to serial output
 
